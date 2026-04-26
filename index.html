@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Community Guidelines</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --surface: #111116;
+    --surface2: #18181f;
+    --border: #2a2a38;
+    --accent: #c9a84c;
+    --accent2: #7c6bc4;
+    --text: #e8e6f0;
+    --muted: #7a7890;
+    --danger: #c45c5c;
+    --green: #5ca87c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(124,107,196,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 90%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* Header */
+  .site-header {
+    padding: 60px 0 48px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .site-header::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 0 auto;
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .site-header .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .site-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .site-header h1 span {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .site-header .subtitle {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .site-header .badge {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 6px 18px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    background: rgba(201,168,76,0.06);
+  }
+
+  /* Nav tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 8px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-tab:hover, .nav-tab.active {
+    color: var(--accent);
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.06);
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--border);
+    transition: background 0.2s;
+  }
+  .card:hover { border-color: rgba(201,168,76,0.25); background: var(--surface2); }
+  .card:hover::before { background: var(--accent); }
+
+  .card-rank {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .card-signal {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Rules list */
+  .rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .rule-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 18px 24px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+  .rule-item:hover { background: var(--surface2); }
+  .rule-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rule-icon svg { width: 14px; height: 14px; stroke: var(--accent); fill: none; stroke-width: 2; }
+  .rule-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .rule-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* Escalation path */
+  .escalation {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+  }
+  .escalation-note {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .path {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .path-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .path-step .signal {
+    font-size: 13px;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-style: normal;
+  }
+  .path-arrow {
+    color: var(--border);
+    font-size: 18px;
+    flex-shrink: 0;
+    font-family: monospace;
+  }
+
+  /* Status grid */
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2px;
+  }
+  .status-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .status-card:hover { background: var(--surface2); border-color: rgba(201,168,76,0.25); }
+  .status-emoji {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .status-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Templates */
+  .template-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 2px;
+  }
+  .template-title {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .template-copy {
+    cursor: pointer;
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+  .template-copy:hover { color: var(--accent); border-color: rgba(201,168,76,0.3); }
+  .template-body {
+    padding: 20px;
+  }
+  .template-body pre {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .template-body pre .key {
+    color: var(--accent);
+  }
+  .template-body pre .val {
+    color: var(--muted);
+  }
+
+  /* Squads */
+  .squads-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .squads-table thead tr {
+    background: var(--surface2);
+  }
+  .squads-table th {
+    text-align: left;
+    padding: 12px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .squads-table td {
+    padding: 14px 16px;
+    font-size: 13.5px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .squads-table tr:hover td { background: var(--surface2); }
+  .squad-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .squad-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(124,107,196,0.12);
+    border: 1px solid rgba(124,107,196,0.25);
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 1px;
+  }
+  .placeholder {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 12.5px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Telegram block */
+  .tg-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+  }
+  .tg-topics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 20px;
+  }
+  @media(max-width: 600px) { .tg-topics { grid-template-columns: 1fr; } }
+  .tg-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 10px 0 6px;
+    grid-column: 1/-1;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+  .tg-group-title:first-child { border-top: none; margin-top: 0; }
+  .tg-topic {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tg-topic .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .tg-topic .note {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    margin-left: auto;
+  }
+
+  /* Staff numbers */
+  .staff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  @media(max-width: 600px) { .staff-grid { grid-template-columns: 1fr 1fr; } }
+  .staff-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    text-align: center;
+  }
+  .staff-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .staff-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Onboarding */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+  .step:hover { background: var(--surface2); }
+  .step-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .step-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .step-text strong { color: var(--accent); font-weight: 600; }
+
+  /* Download */
+  .download-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  .btn:hover { border-color: rgba(201,168,76,0.4); color: var(--accent); background: var(--surface2); }
+  .btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .btn-primary {
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.4);
+    color: var(--accent);
+  }
+  .btn-primary:hover { background: rgba(201,168,76,0.18); }
+
+  /* Notice box */
+  .notice {
+    background: rgba(196,92,92,0.07);
+    border: 1px solid rgba(196,92,92,0.25);
+    padding: 16px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    border-radius: 2px;
+  }
+  .notice svg { width: 16px; height: 16px; stroke: var(--danger); fill: none; stroke-width: 2; flex-shrink: 0; margin-top: 2px; }
+  .notice-text { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .notice-text strong { color: var(--text); }
+
+  /* Footer */
+  .site-footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 80px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+  .site-footer span { color: var(--accent); }
+
+  /* Print */
+  @media print {
+    body { background: white; color: black; }
+    .btn, .nav-tabs, .template-copy { display: none; }
+  }
+
+  /* Lang toggle */
+  .lang-toggle {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+  .lang-btn {
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .lang-btn.active { color: var(--accent); border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.08); }
+
+  /* Content language switching */
+  .lang-ru, .lang-en { transition: opacity 0.2s; }
+  body.show-en .lang-ru { display: none; }
+  body.show-ru .lang-en { display: none; }
+</style>
+</head>
+<body class="show-en">
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="eyebrow">Community Documentation</div>
+    <h1>Community <span>Guidelines</span></h1>
+    <p class="subtitle lang-en">A structured framework for coordinating lawful projects and community operations.</p>
+    <p class="subtitle lang-ru">Структурированная база для координации законных проектов и работы сообщества.</p>
+    <div class="badge">v1.0 — 2026</div>
+  </header>
+
+  <!-- Lang toggle -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+
+  <!-- Notice -->
+  <div class="notice">
+    <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <div class="notice-text lang-en"><strong>Zero Tolerance:</strong> Any discussion, planning, or coordination of illegal activity is strictly prohibited and results in immediate removal.</div>
+    <div class="notice-text lang-ru"><strong>Нулевая терпимость:</strong> Любое обсуждение, планирование или координация незаконной деятельности строго запрещены и влекут немедленное исключение.</div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav-tabs">
+    <a href="#ranks" class="nav-tab">Ranks</a>
+    <a href="#rules" class="nav-tab">Rules</a>
+    <a href="#conflicts" class="nav-tab">Conflicts</a>
+    <a href="#statuses" class="nav-tab">Statuses</a>
+    <a href="#templates" class="nav-tab">Templates</a>
+    <a href="#telegram" class="nav-tab">Telegram</a>
+    <a href="#squads" class="nav-tab">Squads</a>
+    <a href="#onboarding" class="nav-tab">Onboarding</a>
+  </nav>
+
+  <!-- SECTION 1: RANKS -->
+  <section class="section" id="ranks">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title lang-en">Structure &amp; Ranks</h2>
+      <h2 class="section-title lang-ru">Структура и ранги</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-rank lang-en">Rank I</div>
+        <div class="card-rank lang-ru">Ранг I</div>
+        <div class="card-name lang-en">Recruit</div>
+        <div class="card-name lang-ru">Новобранец</div>
+        <div class="card-signal">Signal: 🤝</div>
+        <div class="card-desc lang-en">Onboarding, introductions, basic access rights.</div>
+        <div class="card-desc lang-ru">Онбординг, знакомство, базовые права доступа.</div>
+      </div>
+      <div class="card">
+        <div class="card-rank lang-en">Rank II</div>
+        <div class="card-rank lang-ru">Ранг II</div>
+        <div class="card-name lang-en">Member</div>
+        <div class="card-name lang-ru">Участник</div>
+        <div class="card-signal">Signal: ✅</div>
+        <div class="card-desc lang-en">Regular participation and contributions to projects.</div>
+        <div class="card-desc lang-ru">Регулярная работа и вклад в проекты.</div>
+      </div>
+      <div class="card">
+        <div class="card-rank lang-en">Rank III</div>
+        <div class="card-rank lang-ru">Ранг III</div>
+        <div class="card-name lang-en">Soldier</div>
+        <div class="card-name lang-ru">Солдат</div>
+        <div class="card-signal">Signal: 🫡</div>
+        <div class="card-desc lang-en">Executes core tasks, supports newcomers, maintains team momentum.</div>
+        <div class="card-desc lang-ru">Выполнение задач ядра, помощь новичкам, поддержание темпа.</div>
+      </div>
+      <div class="card">
+        <div class="card-rank lang-en">Rank IV</div>
+        <div class="card-rank lang-ru">Ранг IV</div>
+        <div class="card-name lang-en">Capo</div>
+        <div class="card-name lang-ru">Капо</div>
+        <div class="card-signal">Signal: 📌</div>
+        <div class="card-desc lang-en">Leads a direction / mini-team. Assigns tasks and ensures delivery.</div>
+        <div class="card-desc lang-ru">Ведёт направление / команду. Распределяет задачи, контролирует исполнение.</div>
+      </div>
+      <div class="card">
+        <div class="card-rank lang-en">Rank V</div>
+        <div class="card-rank lang-ru">Ранг V</div>
+        <div class="card-name lang-en">Consigliere</div>
+        <div class="card-name lang-ru">Консильери</div>
+        <div class="card-signal">Signal: ⚖️</div>
+        <div class="card-desc lang-en">Governance, discipline, conflict and incident resolution.</div>
+        <div class="card-desc lang-ru">Регламент, дисциплина, разбор конфликтов и инцидентов.</div>
+      </div>
+      <div class="card">
+        <div class="card-rank lang-en">Rank VI</div>
+        <div class="card-rank lang-ru">Ранг VI</div>
+        <div class="card-name lang-en">Don (Admin)</div>
+        <div class="card-name lang-ru">Дон (Админ)</div>
+        <div class="card-signal">Signal: 🂡</div>
+        <div class="card-desc lang-en">Strategy, community policy and final decisions.</div>
+        <div class="card-desc lang-ru">Стратегия, политика сообщества и финальные решения.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: RULES -->
+  <section class="section" id="rules">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title lang-en">Rules (Mandatory)</h2>
+      <h2 class="section-title lang-ru">Правила (обязательно)</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="rules-list">
+      <div class="rule-item">
+        <div class="rule-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <div class="rule-label lang-en">Confidentiality</div>
+          <div class="rule-label lang-ru">Конфиденциальность</div>
+          <div class="rule-desc lang-en">Internal discussions and materials must not be shared outside the community.</div>
+          <div class="rule-desc lang-ru">Внутренние обсуждения и материалы не выносятся наружу.</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <div class="rule-label lang-en">Respect</div>
+          <div class="rule-label lang-ru">Уважение</div>
+          <div class="rule-desc lang-en">No insults, threats, harassment, or discrimination of any kind.</div>
+          <div class="rule-desc lang-ru">Без оскорблений, угроз, травли и дискриминации.</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="rule-label lang-en">Safety</div>
+          <div class="rule-label lang-ru">Безопасность</div>
+          <div class="rule-desc lang-en">Doxxing, sharing personal data, and "lookup/probing" are strictly prohibited.</div>
+          <div class="rule-desc lang-ru">Запрещены доксинг, публикация личных данных и "пробив".</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <div class="rule-label lang-en">External Communications</div>
+          <div class="rule-label lang-ru">Внешние коммуникации</div>
+          <div class="rule-desc lang-en">Only Capo+ (or explicitly appointed members) may speak on behalf of the community.</div>
+          <div class="rule-desc lang-ru">От имени комьюнити говорят только Капо+ или назначенные.</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div>
+          <div class="rule-label lang-en">Ads / Links / Recruiting</div>
+          <div class="rule-label lang-ru">Реклама / ссылки / наборы</div>
+          <div class="rule-desc lang-en">Only with explicit Capo+ approval.</div>
+          <div class="rule-desc lang-ru">Только с разрешения Капо+.</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </div>
+        <div>
+          <div class="rule-label lang-en">Work Format</div>
+          <div class="rule-label lang-ru">Формат работы</div>
+          <div class="rule-desc lang-en">All agreements must be documented (message or doc). Task status updates are required.</div>
+          <div class="rule-desc lang-ru">Договорённости фиксируем сообщением/в документе. Статус по задачам обязателен.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CONFLICTS -->
+  <section class="section" id="conflicts">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title lang-en">Conflicts &amp; Incidents</h2>
+      <h2 class="section-title lang-ru">Конфликты и инциденты</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="escalation">
+      <div class="path">
+        <div class="path-step"><span class="signal">DM</span> Start Here</div>
+        <div class="path-arrow">--&gt;</div>
+        <div class="path-step"><span class="signal">📌</span> Capo</div>
+        <div class="path-arrow">--&gt;</div>
+        <div class="path-step"><span class="signal">⚖️</span> Consigliere</div>
+        <div class="path-arrow">--&gt;</div>
+        <div class="path-step"><span class="signal">🂡</span> Don</div>
+      </div>
+      <div class="escalation-note lang-en">
+        Public call-outs and disputes in the chat are <strong style="color:var(--danger)">strictly prohibited</strong>. If a matter requires review, move to DMs immediately and follow the escalation path above.
+      </div>
+      <div class="escalation-note lang-ru">
+        Публичные разборки в чате <strong style="color:var(--danger)">строго запрещены</strong>. Если вопрос требует разбирательства, переходите в ЛС и следуйте цепочке выше.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: STATUSES -->
+  <section class="section" id="statuses">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title lang-en">Quick Status Reactions</h2>
+      <h2 class="section-title lang-ru">Быстрые статусы (реакции)</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="status-grid">
+      <div class="status-card">
+        <span class="status-emoji">✅</span>
+        <div class="status-label lang-en">Accepted / Done</div>
+        <div class="status-label lang-ru">Принято / Сделано</div>
+      </div>
+      <div class="status-card">
+        <span class="status-emoji">🫡</span>
+        <div class="status-label lang-en">In Progress</div>
+        <div class="status-label lang-ru">В работе</div>
+      </div>
+      <div class="status-card">
+        <span class="status-emoji">📌</span>
+        <div class="status-label lang-en">Recorded / Confirmed</div>
+        <div class="status-label lang-ru">Зафиксировано</div>
+      </div>
+      <div class="status-card">
+        <span class="status-emoji">⚖️</span>
+        <div class="status-label lang-en">Under Review</div>
+        <div class="status-label lang-ru">На разборе</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TEMPLATES -->
+  <section class="section" id="templates">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title lang-en">Message Templates</h2>
+      <h2 class="section-title lang-ru">Шаблоны сообщений</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="template-block">
+      <div class="template-title">
+        <span lang-en class="lang-en">Task Template</span>
+        <span lang-ru class="lang-ru">Шаблон задачи</span>
+        <button class="template-copy" onclick="copyTemplate('task')">Copy</button>
+      </div>
+      <div class="template-body">
+        <pre id="task">Task: ...
+Goal / Result: ...
+Owner: @...
+Deadline: ...
+Status: 🫡
+Links / Materials: ...</pre>
+      </div>
+    </div>
+
+    <div class="template-block">
+      <div class="template-title">
+        <span class="lang-en">Weekly Capo Report</span>
+        <span class="lang-ru">Еженедельный отчёт Капо</span>
+        <button class="template-copy" onclick="copyTemplate('report')">Copy</button>
+      </div>
+      <div class="template-body">
+        <pre id="report">Direction: [Name]
+---
+✅ Done:
+- ...
+🫡 In Progress:
+- ...
+[X] Blockers:
+- ...
+Plan:
+- ...</pre>
+      </div>
+    </div>
+
+    <div class="template-block">
+      <div class="template-title">
+        <span class="lang-en">Incident Report (DM)</span>
+        <span class="lang-ru">Шаблон инцидента (ЛС)</span>
+        <button class="template-copy" onclick="copyTemplate('incident')">Copy</button>
+      </div>
+      <div class="template-body">
+        <pre id="incident">Incident: ...
+Where / When: [link / time]
+Participants: ...
+Facts / Evidence: ...
+Expected Resolution: ...</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: TELEGRAM -->
+  <section class="section" id="telegram">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Telegram Structure</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="tg-block">
+      <div style="font-size:13.5px; color:var(--muted);" class="lang-en">Enable <strong style="color:var(--text)">Topics</strong> in your supergroup. Recommended topic structure:</div>
+      <div style="font-size:13.5px; color:var(--muted);" class="lang-ru">Включите <strong style="color:var(--text)">Темы (Topics)</strong> в супергруппе. Рекомендуемая структура тем:</div>
+      <div class="tg-topics">
+        <div class="tg-group-title lang-en">System Topics</div>
+        <div class="tg-group-title lang-ru">Системные темы</div>
+        <div class="tg-topic"><span class="dot"></span> Announcements <span class="note lang-en">Capo+ only</span><span class="note lang-ru">Только Капо+</span></div>
+        <div class="tg-topic"><span class="dot"></span> Onboarding</div>
+        <div class="tg-topic"><span class="dot"></span> Navigation &amp; Rules</div>
+        <div class="tg-topic"><span class="dot"></span> Arbitration <span class="note lang-en">DM first</span><span class="note lang-ru">ЛС сначала</span></div>
+        <div class="tg-topic"><span class="dot"></span> Tech Support</div>
+
+        <div class="tg-group-title lang-en">Direction Topics (Squads)</div>
+        <div class="tg-group-title lang-ru">Темы направлений (отряды)</div>
+        <div class="tg-topic"><span class="dot" style="background:var(--accent2)"></span> Product / Coordination</div>
+        <div class="tg-topic"><span class="dot" style="background:var(--accent2)"></span> Ops / Processes</div>
+        <div class="tg-topic"><span class="dot" style="background:var(--accent2)"></span> Tech / Dev</div>
+        <div class="tg-topic"><span class="dot" style="background:var(--accent2)"></span> Design / UX</div>
+        <div class="tg-topic"><span class="dot" style="background:var(--accent2)"></span> Content / Media</div>
+        <div class="tg-topic"><span class="dot" style="background:var(--accent2)"></span> Partnerships / BD</div>
+        <div class="tg-topic"><span class="dot" style="background:var(--accent2)"></span> Legal / Compliance</div>
+        <div class="tg-topic"><span class="dot" style="background:var(--accent2)"></span> Research / Analytics</div>
+
+        <div class="tg-group-title">Results</div>
+        <div class="tg-topic" style="grid-column:1/-1"><span class="dot" style="background:var(--green)"></span> Weekly Results <span class="note lang-en">Capo reports</span><span class="note lang-ru">Отчёты Капо</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2px;">
+      <div style="padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); font-size:13px; color:var(--muted);" class="lang-en">
+        <strong style="color:var(--text)">Tip:</strong> Use slow mode in general/onboarding topics. Require Capo+ approval for all links. Pin 3 messages: Rules, Navigation, Task format.
+      </div>
+      <div style="padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); font-size:13px; color:var(--muted);" class="lang-ru">
+        <strong style="color:var(--text)">Совет:</strong> Используйте медленный режим в онбординге. Ссылки — только через Капо+. Закрепите 3 сообщения: Правила, Навигация, Формат задач.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: SQUADS -->
+  <section class="section" id="squads">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title lang-en">Squads &amp; Staff</h2>
+      <h2 class="section-title lang-ru">Отряды и штат</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="staff-grid" style="margin-bottom: 2px;">
+      <div class="staff-card">
+        <div class="staff-number">8–12</div>
+        <div class="staff-role lang-en">Directions<br/>(per 500–1000)</div>
+        <div class="staff-role lang-ru">Направлений<br/>(на 500–1000)</div>
+      </div>
+      <div class="staff-card">
+        <div class="staff-number">1</div>
+        <div class="staff-role lang-en">Capo<br/>per Squad</div>
+        <div class="staff-role lang-ru">Капо<br/>на отряд</div>
+      </div>
+      <div class="staff-card">
+        <div class="staff-number">3–6</div>
+        <div class="staff-role lang-en">Soldiers<br/>per Squad</div>
+        <div class="staff-role lang-ru">Солдат<br/>на отряд</div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="squads-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th class="lang-en">Squad / Direction</th>
+            <th class="lang-ru">Отряд / Направление</th>
+            <th class="lang-en">Capo</th>
+            <th class="lang-ru">Капо</th>
+            <th class="lang-en">Soldiers</th>
+            <th class="lang-ru">Солдаты</th>
+            <th>Topic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td class="lang-en"><span class="squad-name">Product</span></td>
+            <td class="lang-ru"><span class="squad-name">Product</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td><span class="squad-tag">#product</span></td>
+          </tr>
+          <tr>
+            <td>02</td>
+            <td class="lang-en"><span class="squad-name">Ops</span></td>
+            <td class="lang-ru"><span class="squad-name">Ops</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td><span class="squad-tag">#ops</span></td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td class="lang-en"><span class="squad-name">Tech / Dev</span></td>
+            <td class="lang-ru"><span class="squad-name">Tech / Dev</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td><span class="squad-tag">#tech</span></td>
+          </tr>
+          <tr>
+            <td>04</td>
+            <td class="lang-en"><span class="squad-name">Design / UX</span></td>
+            <td class="lang-ru"><span class="squad-name">Design / UX</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td><span class="squad-tag">#design</span></td>
+          </tr>
+          <tr>
+            <td>05</td>
+            <td class="lang-en"><span class="squad-name">Content / Media</span></td>
+            <td class="lang-ru"><span class="squad-name">Content / Media</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td><span class="squad-tag">#content</span></td>
+          </tr>
+          <tr>
+            <td>06</td>
+            <td class="lang-en"><span class="squad-name">Partnerships</span></td>
+            <td class="lang-ru"><span class="squad-name">Partnerships</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td><span class="squad-tag">#bd</span></td>
+          </tr>
+          <tr>
+            <td>07</td>
+            <td class="lang-en"><span class="squad-name">Legal</span></td>
+            <td class="lang-ru"><span class="squad-name">Legal</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td><span class="squad-tag">#legal</span></td>
+          </tr>
+          <tr>
+            <td>08</td>
+            <td class="lang-en"><span class="squad-name">Research</span></td>
+            <td class="lang-ru"><span class="squad-name">Research</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td class="lang-en"><span class="placeholder">@assign</span></td>
+            <td class="lang-ru"><span class="placeholder">@назначить</span></td>
+            <td><span class="squad-tag">#research</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 8: ONBOARDING -->
+  <section class="section" id="onboarding">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title lang-en">Onboarding Flow</h2>
+      <h2 class="section-title lang-ru">Онбординг новичков</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-text lang-en"><strong>Read the Rules</strong> — pinned message in the Rules topic.</div>
+        <div class="step-text lang-ru"><strong>Прочитай правила</strong> — закреп в теме "Навигация и правила".</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-text lang-en"><strong>Fill in the Application Form</strong> — link in the Onboarding topic.</div>
+        <div class="step-text lang-ru"><strong>Заполни анкету</strong> — ссылка в теме "Онбординг".</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-text lang-en"><strong>Wait for Assignment</strong> — a Capo will assign you to a squad within 24–72h.</div>
+        <div class="step-text lang-ru"><strong>Жди распределения</strong> — Капо назначит в отряд в течение 24–72 ч.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-text lang-en"><strong>Enter your Squad Topic</strong> — introduce yourself, meet your mentor.</div>
+        <div class="step-text lang-ru"><strong>Войди в тему отряда</strong> — познакомься с участниками и наставником.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-text lang-en"><strong>Take your first task</strong> — use the task template and update your status regularly.</div>
+        <div class="step-text lang-ru"><strong>Возьми первую задачу</strong> — используй шаблон задачи, обновляй статус.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">--</span>
+      <h2 class="section-title lang-en">Save This Page</h2>
+      <h2 class="section-title lang-ru">Сохранить страницу</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="download-bar">
+      <button class="btn btn-primary" onclick="window.print()">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span class="lang-en">Print / Save as PDF</span>
+        <span class="lang-ru">Печать / Сохранить PDF</span>
+      </button>
+      <button class="btn" onclick="downloadHTML()">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="lang-en">Download HTML</span>
+        <span class="lang-ru">Скачать HTML</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    Community Guidelines &mdash; <span>v1.0</span> &mdash; 2026 &mdash; All rights reserved
+  </footer>
+
+</div>
+
+<script>
+  function setLang(lang) {
+    document.body.className = 'show-' + lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector('.lang-btn[onclick="setLang(\'' + lang + '\')"]').classList.add('active');
+  }
+
+  function copyTemplate(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const btns = document.querySelectorAll('.template-copy');
+      btns.forEach(b => {
+        if (b.getAttribute('onclick') === 'copyTemplate(\'' + id + '\')') {
+          const orig = b.textContent;
+          b.textContent = 'Copied!';
+          b.style.color = 'var(--green)';
+          b.style.borderColor = 'rgba(92,168,124,0.4)';
+          setTimeout(() => {
+            b.textContent = orig;
+            b.style.color = '';
+            b.style.borderColor = '';
+          }, 1500);
+        }
+      });
+    });
+  }
+
+  function downloadHTML() {
+    const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'community-guidelines.html';
+    a.click();
+  }
+
+  // Animate sections on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationPlayState = 'running';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.section').forEach(s => {
+    s.style.animationPlayState = 'paused';
+    observer.observe(s);
+  });
+</script>
+</body>
+</html>
